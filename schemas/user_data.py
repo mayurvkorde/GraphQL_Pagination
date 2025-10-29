@@ -1,0 +1,26 @@
+import strawberry
+from typing import List, Optional
+from config.enums import UserEnum, SortOrder
+
+@strawberry.input
+class UserDataInput:
+    name: str
+    email: str
+    address: str
+
+
+@strawberry.input
+class UserInput:
+    id: Optional[List[int]] = None
+    name: Optional[List[str]] = None
+    email: Optional[List[str]] = None
+    address: Optional[List[str]] = None
+    sort_by: Optional[UserEnum] = UserEnum.ID
+    sort_order: Optional[SortOrder] = SortOrder.ASC
+    page: Optional[int] = 1
+    limit: Optional[int] = 10
+
+    # def __post_init__(self):
+    #     if self.id is None and self.name is None:
+    #         raise AttributeError("You must specify either id or name")
+    #
